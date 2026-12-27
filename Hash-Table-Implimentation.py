@@ -4,7 +4,7 @@ class HashTable:
         self.MAX = 100
         self.arr = [None for _ in range(100)]
 
-    def get_hash(self, key):
+    def get_hash(self, key):  ## Finding hash value
         h = 0
         for char in key:
             h += ord(char)
@@ -37,4 +37,6 @@ print(my_hash['march 6'])
 print(my_hash.arr)
 del(my_hash['march 6'])
 print(my_hash.arr)
+
+
 
