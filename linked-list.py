@@ -67,6 +67,32 @@ class linkedList:
         else:
             print("Invalid index")
 
+    def insert_after_value(self, data_after, data_to_insert):
+        if not self.head:
+            print("Linked list is empty!")
+
+        itr = self.head
+        while itr:
+            if itr.data == data_after:
+                node = Node(data_to_insert, itr.next)
+                itr.next = node
+                break
+            itr = itr.next
+        else:
+            print("no data found!")
+
+    def remove_by_value(self, data):
+        if not self.head:
+            print("Linked list is empty!")
+
+        itr = self.head
+        while itr:
+            if itr.data == data:
+                itr.next = itr.next.next
+                break
+
+            itr = itr.next
+
 ll = linkedList()
 # ll.insert_at_begining("84")
 # ll.insert_at_begining("9")
@@ -76,7 +102,11 @@ ll = linkedList()
 
 ll.insert_values(['Banana','Mango','Grapes','Orange'])
 ll.print()
+
+ll.insert_after_value("Grapes","Apple")
+
 ll.get_length()
 
-ll.remove_at(2)
+ll.remove_by_value('Mango')
+# ll.remove_at(2)
 ll.print()
