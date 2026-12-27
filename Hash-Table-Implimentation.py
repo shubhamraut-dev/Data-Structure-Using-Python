@@ -1,3 +1,4 @@
+
 class HashTable:
     def __init__(self):
         self.MAX = 100
@@ -10,10 +11,30 @@ class HashTable:
 
         return h % self.MAX
 
-    def add(self, key, value):
-        pass
+    def __setitem__(self, key, value):
+        h = self.get_hash(key)
+        self.arr[h] = value
+
+    def __getitem__(self, key):
+        h = self.get_hash(key)
+        return self.arr[h]
+
+    def __delitem__(self, key):
+        h = self.get_hash(key)
+        self.arr[h] = None
+    
 
 find_hash = HashTable()
-print(find_hash.get_hash('March 6'))
 
-# 77 + 97+ 114 + 99 + 104 + 32 + 54 (ASCII Value)
+print(find_hash.get_hash('march 6'))
+
+
+my_hash = HashTable()
+my_hash['march 6'] = 100
+
+print(my_hash['march 6'])
+
+print(my_hash.arr)
+del(my_hash['march 6'])
+print(my_hash.arr)
+
